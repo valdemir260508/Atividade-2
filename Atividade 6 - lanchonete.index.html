@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lanchonete</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f0f0f0;
+text-align:center;
+}
+
+.container{
+width:300px;
+margin:50px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Lanchonete</h2>
+
+<input type="number" id="codigo" placeholder="Código do Produto">
+<input type="number" id="quantidade" placeholder="Quantidade">
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+<p>
+1 Cachorro Quente<br>
+2 Bauru<br>
+3 Misto Quente<br>
+4 Hambúrguer<br>
+5 Cheeseburguer<br>
+6 Refrigerante
+</p>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let codigo = Number(document.getElementById("codigo").value);
+let quantidade = Number(document.getElementById("quantidade").value);
+
+let preco = 0;
+
+switch(codigo){
+
+case 1:
+preco = 11;
+break;
+
+case 2:
+preco = 8.5;
+break;
+
+case 3:
+preco = 8;
+break;
+
+case 4:
+preco = 9;
+break;
+
+case 5:
+preco = 10;
+break;
+
+case 6:
+preco = 4.5;
+break;
+
+default:
+document.getElementById("resultado").innerHTML="Código inválido";
+return;
+
+}
+
+let total = preco * quantidade;
+
+document.getElementById("resultado").innerHTML =
+"Total: R$ " + total.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>

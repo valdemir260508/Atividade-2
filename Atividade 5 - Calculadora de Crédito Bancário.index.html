@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Crédito Bancário</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f0f0f0;
+text-align:center;
+}
+
+.container{
+width:300px;
+margin:50px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Crédito Bancário</h2>
+
+<input type="number" id="saldo" placeholder="Saldo Médio">
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let saldo = Number(document.getElementById("saldo").value);
+
+let credito;
+
+if(saldo <= 200)
+credito = 0;
+else if(saldo <= 400)
+credito = saldo * 0.20;
+else if(saldo <= 600)
+credito = saldo * 0.30;
+else
+credito = saldo * 0.40;
+
+document.getElementById("resultado").innerHTML =
+"Crédito disponível: R$ " + credito.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>

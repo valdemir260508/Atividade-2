@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Salário</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0;}
+.container{width:300px;margin:50px auto;background:white;padding:20px;border-radius:10px;}
+input,button{width:100%;padding:10px;margin:5px 0;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Reajuste Salarial</h2>
+
+<input type="number" id="salario" placeholder="Salário">
+<input type="number" id="cargo" placeholder="Código do cargo">
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+function calcular(){
+
+let salario = Number(document.getElementById("salario").value);
+let cargo = Number(document.getElementById("cargo").value);
+
+let aumento;
+
+if(cargo==101)
+aumento=salario*0.10;
+else if(cargo==102)
+aumento=salario*0.20;
+else if(cargo==103)
+aumento=salario*0.30;
+else
+aumento=salario*0.40;
+
+let novo = salario+aumento;
+
+document.getElementById("resultado").innerHTML=
+"Salário antigo: R$ "+salario.toFixed(2)+
+"<br>Novo salário: R$ "+novo.toFixed(2)+
+"<br>Aumento: R$ "+aumento.toFixed(2);
+
+}
+</script>
+
+</body>
+</html>

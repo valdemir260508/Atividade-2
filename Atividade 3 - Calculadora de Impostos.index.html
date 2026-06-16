@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Imposto</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0;}
+.container{width:300px;margin:50px auto;background:white;padding:20px;border-radius:10px;}
+input,button{width:100%;padding:10px;margin:5px 0;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Imposto do Carro</h2>
+
+<input type="number" id="ano" placeholder="Ano do carro">
+<input type="number" id="valor" placeholder="Valor tabela">
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+</div>
+
+<script>
+function calcular(){
+
+let ano = Number(document.getElementById("ano").value);
+let valor = Number(document.getElementById("valor").value);
+
+let imposto;
+
+if(ano<1990)
+imposto = valor*0.01;
+else
+imposto = valor*0.015;
+
+document.getElementById("resultado").innerHTML =
+"Imposto: R$ "+imposto.toFixed(2);
+
+}
+</script>
+
+</body>
+</html>
